@@ -1,5 +1,5 @@
 // عالم كارما service worker. Network-first so a new version shows up on the next open.
-const VER = "9.24";
+const VER = "9.25";
 const CACHE = "karma-world-" + VER;
 const FILES = [".", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "icon-1024.png"];
 self.addEventListener("install", e => {
@@ -18,3 +18,4 @@ self.addEventListener("fetch", e => {
     return r;
   }).catch(() => caches.match(req).then(hit => hit || caches.match("index.html"))));
 });
+self.addEventListener("message", e => { if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); });
